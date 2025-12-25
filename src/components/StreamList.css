@@ -1,0 +1,45 @@
+/* Simple styling for the StreamList component */
+.streamlist-root {
+  max-width: 720px;
+  margin: 24px auto;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  padding: 20px;
+}
+
+.streamlist-form {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.streamlist-input {
+  flex: 1 1 60%;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+.streamlist-button {
+  background: #0077cc;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.streamlist-button:hover { background: #005fa3; }
+
+.streamlist-items h2 { margin-top: 0; }
+.streamlist-items ul { list-style: none; padding: 0; margin: 0; }
+.streamlist-items li {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid #eee;
+}
+.muted { color: #666; }
