@@ -1,32 +1,41 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { FiEdit2, FiTrash2, FiCheckCircle, FiSave, FiX } from 'react-icons/fi';
 import './StreamList.css';
 
 export default function StreamList() {
   const [input, setInput] = useState('');
-  const [items, setItems] = useState([]);
   
-  // States for Editing
-  const [isEditing, setIsEditing] = useState(null); // Stores the ID of the item being edited
+  // --- LOCAL STORAGE IMPLEMENTATION ---
+  // Initialize items by checking localStorage first
+  const [items, setItems] = useState(() => {
+    const savedItems = localStorage.getItem('streamList_data');
+    return savedItems ? JSON.parse(savedItems) : [];
+  });
+
+  // Automatically save to localStorage whenever the 'items' array changes
+  useEffect(() => {
+    localStorage.setItem('streamList_data', JSON.stringify(items));
+    console.log('Local Storage updated with', items.length, 'items');
+  }, [items]);
+  // ------------------------------------
+
+  const [isEditing, setIsEditing] = useState(null);
   const [editText, setEditText] = useState('');
 
   const handleSubmit = (event) => {
     event.preventDefault();
     if (!input.trim()) return;
 
-    // Create a new object for the item
     const newItem = {
       id: Date.now(),
       text: input.trim(),
       completed: false
     };
 
-    console.log('StreamList Entry added:', newItem.text);
     setItems([newItem, ...items]);
     setInput('');
   };
 
-  // Function to Delete
   const deleteItem = (id) => {
     setItems(items.filter(item => item.id !== id));
   };
@@ -37,13 +46,11 @@ export default function StreamList() {
     ));
   };
 
-  // Function to start Editing
   const startEdit = (item) => {
     setIsEditing(item.id);
     setEditText(item.text);
   };
 
-  // Function to Save Edit
   const saveEdit = (id) => {
     setItems(items.map(item => 
       item.id === id ? { ...item, text: editText } : item
